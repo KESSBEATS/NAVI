@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "ClinicConfig": {
+      "title": "ClinicConfig",
+      "description": "Public arrival guide configuration and ownership metadata for a NaviShop clinic.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Clinic display name"
+        },
+        "addressLine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Street address and city"
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Floor or suite label"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s()]{3,30}$",
+          "description": "Public clinic phone number"
+        },
+        "parkingNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Parking instructions near the entrance"
+        },
+        "wazeQuery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Address query passed to Waze deep link"
+        },
+        "bringChecklist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Items patients should bring to the appointment"
+        },
+        "routeALabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Full label for arrival direction A"
+        },
+        "routeAShort": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short label for arrival direction A"
+        },
+        "routeBLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Full label for arrival direction B"
+        },
+        "routeBShort": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short label for arrival direction B"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the clinic owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "name",
+        "addressLine",
+        "floor",
+        "phone",
+        "parkingNote",
+        "wazeQuery",
+        "bringChecklist",
+        "routeALabel",
+        "routeAShort",
+        "routeBLabel",
+        "routeBShort",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StepGuide": {
+      "title": "StepGuide",
+      "description": "Single street-photo navigation step with spoken Hebrew prompt, optional compressed custom photo, and overlay markers.",
+      "type": "object",
+      "properties": {
+        "route": {
+          "type": "string",
+          "enum": ["A", "B"],
+          "minLength": 1,
+          "maxLength": 1,
+          "description": "Route key (A or B)"
+        },
+        "step": {
+          "type": "integer",
+          "description": "Step index (0, 1, or 2)"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Single spoken Hebrew instruction for this step"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Accessible alt text for the street photo"
+        },
+        "customImageDataUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Optional compressed data URL when the owner replaces the default photo"
+        },
+        "markers": {
+          "type": "array",
+          "description": "Bounded list of visual markers placed on the photo (max 25)"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the clinic owner"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "route",
+        "step",
+        "text",
+        "alt",
+        "customImageDataUrl",
+        "markers",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/clinics/{clinicId}": {
+      "schema": { "$ref": "#/entities/ClinicConfig" },
+      "description": "Public clinic arrival guides identified by deterministic slug (e.g. haatzmaut-40)."
+    },
+    "/clinics/{clinicId}/steps/{stepId}": {
+      "schema": { "$ref": "#/entities/StepGuide" },
+      "description": "Individual step configurations (A-0, A-1, A-2, B-0, B-1, B-2) under a clinic."
+    }
+  }
+}

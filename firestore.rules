@@ -1,0 +1,230 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidStepId(stepId) {
+      return stepId in ['A-0', 'A-1', 'A-2', 'B-0', 'B-1', 'B-2'];
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'kessbeats@gmail.com'
+      );
+    }
+
+    function isValidClinic(data) {
+      return data.keys().hasAll([
+          'name',
+          'addressLine',
+          'floor',
+          'phone',
+          'parkingNote',
+          'wazeQuery',
+          'bringChecklist',
+          'routeALabel',
+          'routeAShort',
+          'routeBLabel',
+          'routeBShort',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'addressLine',
+          'floor',
+          'phone',
+          'parkingNote',
+          'wazeQuery',
+          'bringChecklist',
+          'routeALabel',
+          'routeAShort',
+          'routeBLabel',
+          'routeBShort',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.addressLine is string && data.addressLine.size() >= 1 && data.addressLine.size() <= 140
+        && data.floor is string && data.floor.size() >= 1 && data.floor.size() <= 60
+        && data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 30 && data.phone.matches('^[0-9+\\-\\s()]{3,30}$')
+        && data.parkingNote is string && data.parkingNote.size() >= 1 && data.parkingNote.size() <= 200
+        && data.wazeQuery is string && data.wazeQuery.size() >= 1 && data.wazeQuery.size() <= 160
+        && data.bringChecklist is string && data.bringChecklist.size() >= 1 && data.bringChecklist.size() <= 160
+        && data.routeALabel is string && data.routeALabel.size() >= 1 && data.routeALabel.size() <= 80
+        && data.routeAShort is string && data.routeAShort.size() >= 1 && data.routeAShort.size() <= 40
+        && data.routeBLabel is string && data.routeBLabel.size() >= 1 && data.routeBLabel.size() <= 80
+        && data.routeBShort is string && data.routeBShort.size() >= 1 && data.routeBShort.size() <= 40
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStep(data, stepId) {
+      return data.keys().hasAll([
+          'route',
+          'step',
+          'text',
+          'alt',
+          'customImageDataUrl',
+          'markers',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'route',
+          'step',
+          'text',
+          'alt',
+          'customImageDataUrl',
+          'markers',
+          'ownerUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.route in ['A', 'B']
+        && data.step is int && data.step >= 0 && data.step <= 2
+        && stepId == data.route + '-' + string(data.step)
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 240
+        && data.alt is string && data.alt.size() >= 1 && data.alt.size() <= 200
+        && data.customImageDataUrl is string && data.customImageDataUrl.size() <= 350000
+        && (data.customImageDataUrl == '' || data.customImageDataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$'))
+        && data.markers is list && data.markers.size() <= 25
+        && (
+          data.markers.size() == 0 || (
+            data.markers[0] is map
+            && data.markers[0].keys().hasAll(['id', 'type', 'x', 'y', 'rotation'])
+            && data.markers[0].keys().hasOnly(['id', 'type', 'x', 'y', 'rotation', 'scale', 'text', 'color', 'points'])
+            && data.markers[0].id is string && data.markers[0].id.size() <= 80
+            && data.markers[0].type in ['arrow', 'no-entry', 'entrance', 'long-arrow', 'waypoint', 'free-arrow']
+            && data.markers[0].x is number
+            && data.markers[0].y is number
+            && data.markers[0].rotation is number
+            && (!('scale' in data.markers[0]) || (data.markers[0].scale is number && data.markers[0].scale >= 0.4 && data.markers[0].scale <= 2.5))
+          )
+        )
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+
+    match /clinics/{clinicId} {
+      allow get: if isValidId(clinicId);
+      allow list: if false;
+
+      allow create: if isEmailVerified()
+        && isValidId(clinicId)
+        && isValidClinic(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isEmailVerified()
+        && isValidId(clinicId)
+        && isValidClinic(incoming())
+        && (existing().ownerUid == request.auth.uid || isAdmin())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'addressLine',
+          'floor',
+          'phone',
+          'parkingNote',
+          'wazeQuery',
+          'bringChecklist',
+          'routeALabel',
+          'routeAShort',
+          'routeBLabel',
+          'routeBShort',
+          'updatedAt'
+        ]);
+
+      allow delete: if isEmailVerified()
+        && isValidId(clinicId)
+        && (existing().ownerUid == request.auth.uid || isAdmin());
+
+      match /steps/{stepId} {
+        allow get: if isValidId(clinicId) && isValidStepId(stepId);
+        allow list: if false;
+
+        allow create: if isEmailVerified()
+          && isValidId(clinicId)
+          && isValidStepId(stepId)
+          && isValidStep(incoming(), stepId)
+          && incoming().ownerUid == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/clinics/$(clinicId))
+          && (
+            get(/databases/$(database)/documents/clinics/$(clinicId)).data.ownerUid == request.auth.uid
+            || isAdmin()
+          );
+
+        allow update: if isEmailVerified()
+          && isValidId(clinicId)
+          && isValidStepId(stepId)
+          && isValidStep(incoming(), stepId)
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().route == existing().route
+          && incoming().step == existing().step
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'text',
+            'alt',
+            'customImageDataUrl',
+            'markers',
+            'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/clinics/$(clinicId))
+          && (
+            get(/databases/$(database)/documents/clinics/$(clinicId)).data.ownerUid == request.auth.uid
+            || isAdmin()
+          );
+
+        allow delete: if isEmailVerified()
+          && isValidId(clinicId)
+          && isValidStepId(stepId)
+          && exists(/databases/$(database)/documents/clinics/$(clinicId))
+          && (
+            get(/databases/$(database)/documents/clinics/$(clinicId)).data.ownerUid == request.auth.uid
+            || isAdmin()
+          );
+      }
+    }
+  }
+}

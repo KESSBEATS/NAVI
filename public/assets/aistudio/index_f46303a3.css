@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue: #1D4ED8;
+  --red: #DC2626;
+  --yellow: #FACC15;
+  --ink: #0F172A;
+  --paper: #F8FAFC;
+  --surface: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  font-family: 'Heebo', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+h1, h2, h3, .font-display { font-family: 'Rubik', 'Heebo', system-ui, sans-serif; }
+
+img { display: block; max-width: 100%; }
+
+button { font-family: inherit; }

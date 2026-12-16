@@ -1,0 +1,6 @@
+{
+  "name": "NaviShop — העצמאות 40, באר שבע",
+  "description": "מדריך הגעה מצולם ל-100 המטרים האחרונים עבור מרפאת השיניים בהעצמאות 40, באר שבע, כולל עורך עסקי וסנכרון בענן.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

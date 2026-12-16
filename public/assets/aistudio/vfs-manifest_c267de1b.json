@@ -1,0 +1,1173 @@
+[
+  {
+    "path": "App.tsx",
+    "file": {
+      "file_name": "/mnt/data/src/App.tsx",
+      "storage_handle": "",
+      "storage_type": "BASE64"
+    }
+  },
+  {
+    "path": "assets/2481712c30ee82f4-image_20261215_192542.webp",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/2481712c30ee82f4-image_20261215_192542.webp",
+      "storage_handle": "",
+      "storage_type": "EVERSTORE",
+      "fbid": 1494320287101098,
+      "mime": "image/webp",
+      "href": "https://scontent.xx.fbcdn.net/v/t39.105495-1/936245941_1205014985558001_5264826665190346222_n.webp?_nc_ht=scontent.xx.fbcdn.net&_nc_cat=109&_nc_ohc=0uD7l2n4fhkQ7kNvwEy53bN&sdl=0&ccb=14-4&oh=00_AQVo1OpJfnFnsNC-4ChoXAOvPazJ4c9gueD9ESWJbRcI4Q&oe=6B27631D&_nc_sid=a21977",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ]
+    }
+  },
+  {
+    "path": "assets/259fb6023f5e6348-Screenshot_2026-12-15_195526.jpg",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/259fb6023f5e6348-Screenshot_2026-12-15_195526.jpg",
+      "storage_handle": "",
+      "storage_type": "MANIFOLD",
+      "fbid": 1779333979839154,
+      "mime": "image/jpeg",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQM6YSAzGCM8D1yoX8QimFXq4efVQfax1_4iwgMXWzSjAyHb0x0IeKveQ4BgpuofMbB499bhWiJi8CgZ26wmGQQ3AUoPhwu2-zSAx12I9VfM_d9ZV5vtoZPgVIeC?ccb=10-5&oh=00_AQXIA3cPfdkUtHJA6MJE3UEeV18h9y8klDFyhqGD4R2keQ&oe=6B23660E&_nc_sid=4ee932",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "assets/3932cb4b2824da22-Screenshot_2026-12-15_194402.jpg",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/3932cb4b2824da22-Screenshot_2026-12-15_194402.jpg",
+      "storage_handle": "",
+      "storage_type": "MANIFOLD",
+      "fbid": 1700848541453287,
+      "mime": "image/jpeg",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQP20-A9K6ULHNds6x3qUUI13OPNk7JgEDeDw5FIIK0q36OT3x354HUHh7_bTT9U3uYbiom5B4kdVj_qz-anoy8gjsdJ8YCQF8HF4fUHAZNZptIwtblOm-DE5rc9?ccb=10-5&oh=00_AQWBp78vYDHrN8CQcBFKymCs7V9bR0xRJe8HZpQL8X_KEQ&oe=6B236EFC&_nc_sid=4ee932",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "assets/4fe84e9570bb98fd-Screenshot_2026-12-15_194125.jpg",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/4fe84e9570bb98fd-Screenshot_2026-12-15_194125.jpg",
+      "storage_handle": "",
+      "storage_type": "MANIFOLD",
+      "fbid": 1776486374151062,
+      "mime": "image/jpeg",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQN8EutXwOUsP36r-sOtMkrL68vThwo8G7cWr8laA7mtY_o1ll80S30dUvChP7f_BIweQQuShyw1dSdtaVgjKoSZ57L_OYN51YWEk4vHlvfXitOy1bAgjS2FL4rH?ccb=10-5&oh=00_AQXV6R6PYfzSq5v_PhKatzSuKtKAv_bXqyEHAeAtq0Vp_w&oe=6B237318&_nc_sid=4ee932",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "assets/97d776028c01dfdb-Screenshot_2026-12-15_194456.jpg",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/97d776028c01dfdb-Screenshot_2026-12-15_194456.jpg",
+      "storage_handle": "",
+      "storage_type": "MANIFOLD",
+      "fbid": 1484445986377132,
+      "mime": "image/jpeg",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQMIgudyYMteAo9WJlV2al3oGVkHmcgeZCydSssXKoPsd_nKanY15l4nylYJ8QqXzDgKb3w8l4LKwxxLIqVlDBgEkhnMzMfyWotuAFvG_RQx_kdnS-SGLXQyKbHx?ccb=10-5&oh=00_AQUmDJ0LvBFpavz7sMV5vo_h5ks5aL39d_DyPqgy6x6VmA&oe=6B237AA2&_nc_sid=4ee932",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "assets/d3176974de039f5d-Screenshot_2026-12-15_195158.jpg",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/d3176974de039f5d-Screenshot_2026-12-15_195158.jpg",
+      "storage_handle": "",
+      "storage_type": "MANIFOLD",
+      "fbid": 1856352338820144,
+      "mime": "image/jpeg",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQNc2oCVe0U8QYKO8aw4D_9VRPvJyirpksK-LiKiAvJ_9k5ZLFHH36Z86JsWOSVH97uTXkszXq4S1NnW8vkMgeIObSaGIF6uhY-0WygKCrvpbi6Jg5YCVVszjYr5?ccb=10-5&oh=00_AQVKQs_ibq599QIYf4z2mV7-LheShW7FLzGzia4La_539w&oe=6B237DAD&_nc_sid=4ee932",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "assets/da5705790566b67b-Screenshot_2026-12-15_194301.jpg",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/assets/da5705790566b67b-Screenshot_2026-12-15_194301.jpg",
+      "storage_handle": "",
+      "storage_type": "MANIFOLD",
+      "fbid": 1845131333357290,
+      "mime": "image/jpeg",
+      "href": "https://scontent.xx.fbcdn.net/m1/v/t6/AQP620YwefIJ9vsYcEM_Ri8EL3j4KrJV2qjEge2Na8cvt29eJblbPNIAcJGiAVYJaRNqzRCyIOi3Z-uCZ7EZpAnTNz0MrGz5tW9-O4RhxN-gKBFNleJn6yhYyuXG?ccb=10-5&oh=00_AQWPiKLleXXJRhGqy0KFSwOotgqaiTSGWH2rmCn-HlJoFQ&oe=6B235B36&_nc_sid=4ee932",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ],
+      "media_origin": "USER_UPLOAD"
+    }
+  },
+  {
+    "path": "index.css",
+    "file": {
+      "file_name": "/mnt/data/.krabby/agentic_web_artifacts/agentic_artifact_178935867966/522cb287a55f/index.css",
+      "storage_handle": "",
+      "storage_type": "BASE64",
+      "source_identifiers": [
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1484445986377132,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319647101162,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319710434489,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319727101154,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494319823767811,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320037101123,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1494320287101098,
+            "fbtype": 67656
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1700848541453287,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1776486374151062,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1779333979839154,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1845131333357290,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "typed_fbid",
+          "value": {
+            "fbid": 1856352338820144,
+            "fbtype": 71334
+          }
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-0ad141bd4fee00747b1d552efbc95890ea4849c896afad30/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-p-8fe1990365005040da1d29b754ab4666a3cce7374f2524b0/actions"
+        },
+        {
+          "type": "url",
+          "value": "https://www.h.metaaiusercontent.com/app/maiwa-pf-dd59fcae5f81d793a7da5f1f7f213bd88150c03267745b00/actions"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://17e1fc1680c1443ba7657ce6d7d88ed3"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://2367ab1b549b4fdb9e529cb9f13b0ff1"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://39ff208cb5d94bc8b2c10830d2ef1d71"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://47770d0974b04bb3af9eb64024468dc5"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://4aa568d329fc4bee8c44a6e3d76f0ee7"
+        },
+        {
+          "type": "url",
+          "value": "safetynet_input_media://d83b1f76cfa24ce38ae98980e07e00b8"
+        }
+      ],
+      "source_tools": [
+        "browser.search",
+        "container.build_react_artifact",
+        "container.create",
+        "container.create_web_artifact_agent_stateful",
+        "container.edit_file",
+        "container.image_gen",
+        "container.validate_react_artifact",
+        "container.view",
+        "image_search.search",
+        "media.generate_image"
+      ]
+    }
+  }
+]
