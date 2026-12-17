@@ -12,7 +12,7 @@ service cloud.firestore {
     }
 
     function isValidStepId(stepId) {
-      return stepId in ['A-0', 'A-1', 'A-2', 'B-0', 'B-1', 'B-2'];
+      return stepId is string && stepId.matches('^[AB]-[0-9]$');
     }
 
     function incoming() {
@@ -65,8 +65,10 @@ service cloud.firestore {
           'bringChecklist',
           'routeALabel',
           'routeAShort',
+          'routeAStepCount',
           'routeBLabel',
           'routeBShort',
+          'routeBStepCount',
           'ownerUid',
           'createdAt',
           'updatedAt'
@@ -80,8 +82,10 @@ service cloud.firestore {
         && data.bringChecklist is string && data.bringChecklist.size() >= 1 && data.bringChecklist.size() <= 160
         && data.routeALabel is string && data.routeALabel.size() >= 1 && data.routeALabel.size() <= 80
         && data.routeAShort is string && data.routeAShort.size() >= 1 && data.routeAShort.size() <= 40
+        && (!('routeAStepCount' in data) || (data.routeAStepCount is int && data.routeAStepCount >= 1 && data.routeAStepCount <= 10))
         && data.routeBLabel is string && data.routeBLabel.size() >= 1 && data.routeBLabel.size() <= 80
         && data.routeBShort is string && data.routeBShort.size() >= 1 && data.routeBShort.size() <= 40
+        && (!('routeBStepCount' in data) || (data.routeBStepCount is int && data.routeBStepCount >= 1 && data.routeBStepCount <= 10))
         && data.ownerUid is string && isValidId(data.ownerUid)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
@@ -111,7 +115,7 @@ service cloud.firestore {
           'updatedAt'
         ])
         && data.route in ['A', 'B']
-        && data.step is int && data.step >= 0 && data.step <= 2
+        && data.step is int && data.step >= 0 && data.step <= 9
         && stepId == data.route + '-' + string(data.step)
         && data.text is string && data.text.size() >= 1 && data.text.size() <= 240
         && data.alt is string && data.alt.size() >= 1 && data.alt.size() <= 200
@@ -168,8 +172,10 @@ service cloud.firestore {
           'bringChecklist',
           'routeALabel',
           'routeAShort',
+          'routeAStepCount',
           'routeBLabel',
           'routeBShort',
+          'routeBStepCount',
           'updatedAt'
         ]);
 

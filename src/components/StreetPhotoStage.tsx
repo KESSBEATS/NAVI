@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import type { Marker, MarkerType, Pt } from "../types/navishop";
+import type { EditorTool, Marker, Pt } from "../types/navishop";
 import {
   cleanDrawnPoints,
   findCornerIndex,
@@ -13,11 +13,13 @@ interface StreetPhotoStageProps {
   alt: string;
   markers: Marker[];
   isEditing: boolean;
-  tool: MarkerType;
+  tool: EditorTool;
   selectedId: string | null;
+  fitContainer?: boolean;
   onSelectMarker: (id: string | null) => void;
   onChangeMarkers: (nextMarkers: Marker[], addedId?: string) => void;
   onRequestWaypointReplace: (pt: Pt) => void;
+  onToolUsed?: () => void;
   onSwipeNext?: () => void;
   onSwipePrev?: () => void;
 }
@@ -29,14 +31,18 @@ export function StreetPhotoStage({
   isEditing,
   tool,
   selectedId,
+  fitContainer = false,
   onSelectMarker,
   onChangeMarkers,
   onRequestWaypointReplace,
+  onToolUsed,
   onSwipeNext,
   onSwipePrev,
 }: StreetPhotoStageProps) {
+  const outerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [imageAspect, setImageAspect] = useState<number>(16 / 9);
+  const [boxSize, setBoxSize] = useState<{ w: number; h: number } | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
 
   const [dragId, setDragId] = useState<string | null>(null);
@@ -59,6 +65,35 @@ export function StreetPhotoStage({
   useEffect(() => {
     setImgFailed(false);
   }, [imageSrc]);
+
+  useEffect(() => {
+    if (!fitContainer) {
+      setBoxSize(null);
+      return;
+    }
+    const el = outerRef.current;
+    if (!el) return;
+
+    const compute = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const containerRatio = rect.width / rect.height;
+      const w =
+        containerRatio > imageAspect
+          ? Math.floor(rect.height * imageAspect)
+          : Math.floor(rect.width);
+      const h =
+        containerRatio > imageAspect
+          ? Math.floor(rect.height)
+          : Math.floor(rect.width / imageAspect);
+      setBoxSize({ w: Math.max(120, w), h: Math.max(90, h) });
+    };
+
+    compute();
+    const ro = new ResizeObserver(compute);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [fitContainer, imageAspect]);
 
   // Drag marker position
   useEffect(() => {
@@ -184,6 +219,10 @@ export function StreetPhotoStage({
       drawingRef.current = false;
       return;
     }
+    if (tool === "select") {
+      onSelectMarker(null);
+      return;
+    }
     if (tool === "free-arrow") return;
     const p = pointFromEvent(e, e.currentTarget);
     if (tool === "waypoint" && markers.some((m) => m.type === "waypoint")) {
@@ -204,6 +243,7 @@ export function StreetPhotoStage({
         : base;
     onChangeMarkers([...markers, next], next.id);
     onSelectMarker(next.id);
+    onToolUsed?.();
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -263,6 +303,7 @@ export function StreetPhotoStage({
     };
     onChangeMarkers([...markers, next], next.id);
     onSelectMarker(next.id);
+    onToolUsed?.();
   };
 
   const startDrag = (m: Marker) => (e: React.PointerEvent) => {
@@ -300,7 +341,19 @@ export function StreetPhotoStage({
           .join(" ")
       : "";
 
-  return (
+  const stageStyle: React.CSSProperties =
+    fitContainer && boxSize
+      ? {
+          width: `${boxSize.w}px`,
+          height: `${boxSize.h}px`,
+          touchAction: isEditing && tool === "free-arrow" ? "none" : "pan-y",
+        }
+      : {
+          aspectRatio: String(imageAspect),
+          touchAction: isEditing && tool === "free-arrow" ? "none" : "pan-y",
+        };
+
+  const stageEl = (
     <div
       ref={stageRef}
       onClick={handleStageClick}
@@ -308,13 +361,14 @@ export function StreetPhotoStage({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      style={{
-        aspectRatio: String(imageAspect),
-        touchAction: isEditing && tool === "free-arrow" ? "none" : "pan-y",
-      }}
-      className={`relative w-full overflow-hidden rounded-2xl bg-slate-900 ${
+      style={stageStyle}
+      className={`relative overflow-hidden rounded-2xl bg-slate-900 ${
+        fitContainer ? "" : "w-full"
+      } ${
         isEditing
-          ? "cursor-crosshair ring-2 ring-[#15803D]"
+          ? tool === "free-arrow"
+            ? "cursor-crosshair ring-2 ring-[#15803D]"
+            : "cursor-default ring-2 ring-[#15803D]/80"
           : "ring-1 ring-slate-200"
       }`}
     >
@@ -418,10 +472,33 @@ export function StreetPhotoStage({
       )}
 
       {isEditing && tool === "free-arrow" && (
-        <p className="pointer-events-none absolute inset-x-3 top-3 z-30 rounded-lg bg-black/65 px-3 py-1.5 text-center text-xs font-bold text-white sm:text-sm">
-          {drawing ? "שחרר את האצבע לסיום" : "צייר קו באצבע על התמונה"}
-        </p>
+        <div className="absolute inset-x-3 top-2.5 z-30 flex items-center justify-between gap-2 rounded-lg bg-black/70 px-3 py-1.5 text-xs font-bold text-white">
+          <span>{drawing ? "שחרר את האצבע לסיום" : "צייר קו באצבע על התמונה"}</span>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToolUsed?.();
+            }}
+            className="rounded bg-white/20 px-2 py-0.5 text-xs font-extrabold text-white hover:bg-white/30"
+          >
+            ביטול
+          </button>
+        </div>
       )}
+    </div>
+  );
+
+  if (!fitContainer) {
+    return stageEl;
+  }
+
+  return (
+    <div
+      ref={outerRef}
+      className="relative flex h-full min-h-0 w-full items-center justify-center overflow-hidden"
+    >
+      {stageEl}
     </div>
   );
 }

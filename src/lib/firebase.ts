@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import {
+  deleteDoc,
   doc,
   getDoc,
   getDocFromServer,
@@ -11,12 +12,18 @@ import {
 } from "firebase/firestore";
 import firebaseConfig from "../../firebase-applet-config.json";
 import {
+  clampStepCount,
   CLINIC_ID,
   cloneDefaultSteps,
+  createAddedStep,
   DEFAULT_CLINIC,
-  STEP_KEYS,
+  DEFAULT_STEPS,
+  FALLBACK_STEP_IMAGE,
+  getRouteStepCount,
+  getRouteStepKeys,
   type ClinicConfig,
   type Marker,
+  type RouteKey,
   type StepGuideData,
   type StepKey,
 } from "../types/navishop";
@@ -158,8 +165,10 @@ export async function loadClinicGuide(clinicId: string = CLINIC_ID): Promise<Loa
         bringChecklist: typeof d.bringChecklist === "string" ? d.bringChecklist : DEFAULT_CLINIC.bringChecklist,
         routeALabel: typeof d.routeALabel === "string" ? d.routeALabel : DEFAULT_CLINIC.routeALabel,
         routeAShort: typeof d.routeAShort === "string" ? d.routeAShort : DEFAULT_CLINIC.routeAShort,
+        routeAStepCount: clampStepCount(d.routeAStepCount),
         routeBLabel: typeof d.routeBLabel === "string" ? d.routeBLabel : DEFAULT_CLINIC.routeBLabel,
         routeBShort: typeof d.routeBShort === "string" ? d.routeBShort : DEFAULT_CLINIC.routeBShort,
+        routeBStepCount: clampStepCount(d.routeBStepCount),
         ownerUid: typeof d.ownerUid === "string" ? d.ownerUid : undefined,
       };
     }
@@ -167,21 +176,41 @@ export async function loadClinicGuide(clinicId: string = CLINIC_ID): Promise<Loa
     handleFirestoreError(error, OperationType.GET, clinicPath);
   }
 
+  const keysToFetch: StepKey[] = [
+    ...getRouteStepKeys(clinic, "A"),
+    ...getRouteStepKeys(clinic, "B"),
+  ];
+
   try {
     const snaps = await Promise.all(
-      STEP_KEYS.map((key) => getDoc(doc(db, "clinics", clinicId, "steps", key)))
+      keysToFetch.map((key) => getDoc(doc(db, "clinics", clinicId, "steps", key)))
     );
     snaps.forEach((snap, idx) => {
-      const key = STEP_KEYS[idx];
-      if (!snap.exists()) return;
+      const key = keysToFetch[idx];
+      const [routeStr, stepStr] = key.split("-");
+      const route = (routeStr === "B" ? "B" : "A") as RouteKey;
+      const stepNum = Number(stepStr);
+      const baseStep =
+        steps[key] ?? DEFAULT_STEPS[key] ?? createAddedStep(route, stepNum);
+
+      if (!snap.exists()) {
+        steps[key] = baseStep;
+        return;
+      }
       existingStepKeys.push(key);
       const d = snap.data();
       steps[key] = {
-        ...steps[key],
-        text: typeof d.text === "string" ? d.text : steps[key].text,
-        alt: typeof d.alt === "string" ? d.alt : steps[key].alt,
-        customImageDataUrl: typeof d.customImageDataUrl === "string" ? d.customImageDataUrl : "",
-        markers: Array.isArray(d.markers) ? (d.markers as Marker[]) : steps[key].markers,
+        ...baseStep,
+        route,
+        step: stepNum,
+        defaultImage: baseStep.defaultImage || FALLBACK_STEP_IMAGE,
+        text: typeof d.text === "string" ? d.text : baseStep.text,
+        alt: typeof d.alt === "string" ? d.alt : baseStep.alt,
+        customImageDataUrl:
+          typeof d.customImageDataUrl === "string" ? d.customImageDataUrl : "",
+        markers: Array.isArray(d.markers)
+          ? (d.markers as Marker[])
+          : baseStep.markers,
       };
     });
   } catch (error) {
@@ -195,6 +224,7 @@ export async function saveClinicGuideToCloud(params: {
   clinicId?: string;
   clinic: ClinicConfig;
   steps: Record<StepKey, StepGuideData>;
+  previousStepKeys?: StepKey[];
 }): Promise<{ existingStepKeys: StepKey[] }> {
   const clinicId = params.clinicId ?? CLINIC_ID;
   const user = auth.currentUser;
@@ -209,6 +239,8 @@ export async function saveClinicGuideToCloud(params: {
   const clinicPath = `clinics/${clinicId}`;
   const cleanPhone = params.clinic.phone.replace(/[^0-9+\-\s()]/g, "").trim();
   const safePhone = cleanPhone.length >= 3 ? cleanPhone.slice(0, 30) : DEFAULT_CLINIC.phone;
+  const countA = getRouteStepCount(params.clinic, "A");
+  const countB = getRouteStepCount(params.clinic, "B");
 
   const clinicPayload = {
     name: sanitizeStr(params.clinic.name, DEFAULT_CLINIC.name, 120),
@@ -220,8 +252,10 @@ export async function saveClinicGuideToCloud(params: {
     bringChecklist: sanitizeStr(params.clinic.bringChecklist, DEFAULT_CLINIC.bringChecklist, 160),
     routeALabel: sanitizeStr(params.clinic.routeALabel, DEFAULT_CLINIC.routeALabel, 80),
     routeAShort: sanitizeStr(params.clinic.routeAShort, DEFAULT_CLINIC.routeAShort, 40),
+    routeAStepCount: countA,
     routeBLabel: sanitizeStr(params.clinic.routeBLabel, DEFAULT_CLINIC.routeBLabel, 80),
     routeBShort: sanitizeStr(params.clinic.routeBShort, DEFAULT_CLINIC.routeBShort, 40),
+    routeBStepCount: countB,
   };
 
   let existingClinicSnap;
@@ -253,8 +287,17 @@ export async function saveClinicGuideToCloud(params: {
     }
   }
 
-  for (const key of STEP_KEYS) {
-    const stepData = params.steps[key];
+  const activeKeys: StepKey[] = [
+    ...getRouteStepKeys(params.clinic, "A"),
+    ...getRouteStepKeys(params.clinic, "B"),
+  ];
+  const activeKeySet = new Set<StepKey>(activeKeys);
+
+  for (const key of activeKeys) {
+    const [routeStr, stepStr] = key.split("-");
+    const route = (routeStr === "B" ? "B" : "A") as RouteKey;
+    const stepNum = Number(stepStr);
+    const stepData = params.steps[key] ?? createAddedStep(route, stepNum);
     const stepRef = doc(db, "clinics", clinicId, "steps", key);
     const stepPath = `${clinicPath}/steps/${key}`;
     const customUrl =
@@ -272,8 +315,8 @@ export async function saveClinicGuideToCloud(params: {
     if (!existingStepSnap.exists()) {
       try {
         await setDoc(stepRef, {
-          route: stepData.route,
-          step: stepData.step,
+          route,
+          step: stepNum,
           text: sanitizeStr(stepData.text, "המשך לפי החץ", 240),
           alt: sanitizeStr(stepData.alt, "תמונת רחוב בדרך למרפאה", 200),
           customImageDataUrl: customUrl,
@@ -300,5 +343,17 @@ export async function saveClinicGuideToCloud(params: {
     }
   }
 
-  return { existingStepKeys: [...STEP_KEYS] };
+  const removedKeys = (params.previousStepKeys ?? []).filter(
+    (k) => !activeKeySet.has(k)
+  );
+  for (const removedKey of removedKeys) {
+    const removedPath = `${clinicPath}/steps/${removedKey}`;
+    try {
+      await deleteDoc(doc(db, "clinics", clinicId, "steps", removedKey));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.DELETE, removedPath);
+    }
+  }
+
+  return { existingStepKeys: [...activeKeys] };
 }

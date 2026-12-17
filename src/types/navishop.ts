@@ -1,6 +1,6 @@
 export type RouteKey = "A" | "B";
-export type StepIndex = 0 | 1 | 2;
-export type StepKey = `${RouteKey}-${StepIndex}`;
+export type StepIndex = number;
+export type StepKey = `${RouteKey}-${number}`;
 export type MarkerType =
   | "arrow"
   | "no-entry"
@@ -8,6 +8,13 @@ export type MarkerType =
   | "long-arrow"
   | "waypoint"
   | "free-arrow";
+export type EditorTool = "select" | MarkerType;
+
+export const DEFAULT_ROUTE_STEP_COUNT = 3;
+export const MAX_STEPS_PER_ROUTE = 10;
+
+export const FALLBACK_STEP_IMAGE =
+  "/assets/aistudio/d3176974de039f5d-Screenshot_2026-12-15_195158_34afde8a.jpg";
 
 export interface Pt {
   x: number;
@@ -36,8 +43,10 @@ export interface ClinicConfig {
   bringChecklist: string;
   routeALabel: string;
   routeAShort: string;
+  routeAStepCount?: number;
   routeBLabel: string;
   routeBShort: string;
+  routeBStepCount?: number;
   ownerUid?: string;
 }
 
@@ -65,8 +74,10 @@ export const DEFAULT_CLINIC: ClinicConfig = {
   bringChecklist: "ת.ז · כרטיס קופה · הפניה",
   routeALabel: "מהשוק / העיר העתיקה",
   routeAShort: "מסלול א׳",
+  routeAStepCount: DEFAULT_ROUTE_STEP_COUNT,
   routeBLabel: "מהתחנה המרכזית / רגר",
   routeBShort: "מסלול ב׳",
+  routeBStepCount: DEFAULT_ROUTE_STEP_COUNT,
 };
 
 export const DEFAULT_STEPS: Record<StepKey, StepGuideData> = {
@@ -239,6 +250,40 @@ export const TOOL_LABELS: Record<MarkerType, string> = {
 
 export function makeStepKey(route: RouteKey, step: StepIndex): StepKey {
   return `${route}-${step}`;
+}
+
+export function clampStepCount(raw: unknown): number {
+  if (typeof raw !== "number" || !Number.isFinite(raw)) {
+    return DEFAULT_ROUTE_STEP_COUNT;
+  }
+  return Math.min(MAX_STEPS_PER_ROUTE, Math.max(1, Math.round(raw)));
+}
+
+export function getRouteStepCount(clinic: ClinicConfig, route: RouteKey): number {
+  return route === "A"
+    ? clampStepCount(clinic.routeAStepCount)
+    : clampStepCount(clinic.routeBStepCount);
+}
+
+export function getRouteStepKeys(clinic: ClinicConfig, route: RouteKey): StepKey[] {
+  const count = getRouteStepCount(clinic, route);
+  return Array.from({ length: count }, (_, idx) => makeStepKey(route, idx));
+}
+
+export function createAddedStep(
+  route: RouteKey,
+  step: StepIndex,
+  customImageDataUrl: string = ""
+): StepGuideData {
+  return {
+    route,
+    step,
+    defaultImage: FALLBACK_STEP_IMAGE,
+    customImageDataUrl,
+    text: "ממשיכים ישר לפי הסימון",
+    alt: `תמונת הכוונה שלב ${step + 1}`,
+    markers: [],
+  };
 }
 
 export function cloneDefaultSteps(): Record<StepKey, StepGuideData> {

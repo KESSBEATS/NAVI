@@ -60,6 +60,10 @@
           "maxLength": 40,
           "description": "Short label for arrival direction A"
         },
+        "routeAStepCount": {
+          "type": "integer",
+          "description": "Number of photo steps configured for route A (1 to 10)"
+        },
         "routeBLabel": {
           "type": "string",
           "minLength": 1,
@@ -71,6 +75,10 @@
           "minLength": 1,
           "maxLength": 40,
           "description": "Short label for arrival direction B"
+        },
+        "routeBStepCount": {
+          "type": "integer",
+          "description": "Number of photo steps configured for route B (1 to 10)"
         },
         "ownerUid": {
           "type": "string",
@@ -121,7 +129,7 @@
         },
         "step": {
           "type": "integer",
-          "description": "Step index (0, 1, or 2)"
+          "description": "Step index (0 to 9)"
         },
         "text": {
           "type": "string",
@@ -182,7 +190,7 @@
     },
     "/clinics/{clinicId}/steps/{stepId}": {
       "schema": { "$ref": "#/entities/StepGuide" },
-      "description": "Individual step configurations (A-0, A-1, A-2, B-0, B-1, B-2) under a clinic."
+      "description": "Individual step configurations (A-0..A-9, B-0..B-9) under a clinic."
     }
   }
 }
